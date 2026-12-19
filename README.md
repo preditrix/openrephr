@@ -4,12 +4,14 @@
 (Corporate, Conversational, Casual, Youth slang or your own) — the selection is replaced with the rephrased
 text in one click, and a small mini-window lets you make it shorter/longer, retry, switch mode, undo or copy.
 
+Available as a [Chrome extension for AI rephrasing](https://chromewebstore.google.com/detail/openrephr-%E2%80%94-ai-rephraser/ohnbkmjjakfjcoahnnhbinknfcbkfaja) in the Chrome Web Store - so also works in Edge, Brave, Opera, Vivaldi, Arc, Yandex and other Chromium-based browsers.
+
 > **OpenRephR** = *Open Rephraser* (formerly *airephr*). Internal identifiers — repo/folder, `data-airephr-*`,
 > `__airephrTest`, log prefix, package and menu-item ids, server DB/container names — keep the old `airephr` name.
 
 This repository is the **Chrome extension (MV3)**: Preact + Zustand + TypeScript, bundled with webpack.
-It talks to a backend API server (sign-in, quota, prompts, the LLM call) — a separate project, not part of this
-repository; its HTTP contract is documented [below](#http-api).
+It talks to a backend API server for sign-in, quota, prompts, the LLM call etc.
+its HTTP contract is documented [below](#http-api).
 
 ---
 
