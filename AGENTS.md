@@ -1,4 +1,10 @@
-# CLAUDE.md — OpenRephR (repo and internal identifiers: airephr)
+## Agent bootstrap
+
+Before starting work, also read these files from the repository root if they exist:
+- `AGENTS.local.md` — local/personal overrides and machine-specific notes (gitignored)
+- Any other `*.md` files here in the project root or `.agents/` folder — feature-specific or workflow-specific agent guidance
+
+# OpenRephR (repo and internal identifiers can be named as `airephr`)
 
 Chrome extension (MV3) that rephrases selected text on any web page with AI.
 Preact + Zustand + TypeScript, bundled with webpack. The backend API server is a separate project, not part of this repository (its contract: *API* below).
@@ -25,8 +31,9 @@ Preact + Zustand + TypeScript, bundled with webpack. The backend API server is a
 - **Keep code paths testable** — the context-menu click logic lives in `handleMenuClick(info, tab)` and the menu structure in `menuModel`; test hooks call these, never a parallel implementation.
 - **Check your changes (feedback loop)** — after changes run `npm run build:dev` (and `npm run build` for anything that affects bundling) and make sure it is clean. Run `npm run test:unit` (Vitest) for every change in a class that has unit tests, and add tests for new/changed class behaviour. For any change in content script, replacement engine, mini-window, bg menu/auth or side panel: run `npm run test:e2e`; for visual/UI changes also do the Chrome DevTools MCP loop (see "Testing") and look at the screenshots before reporting done.
 - **Keep `README.md` in sync** — layout, commands, API table.
-- **Docs in English** — README, CLAUDE.md files and code comments are written in English.
+- **Docs in English** — README, AGENTS .md files and code comments are written in English.
 - **Ask before changing** `manifest.json` or `webpack.config.js`. Do not create new docs (CHANGELOG etc.) unless explicitly asked.
+- **History log** - Append a concise dated summary of non-trivial work/changes to .claude/agent-history.local.md in desc order (latest - at the top).
 - **Final simplification pass** (after every change): Now do a pass through this diff and look for any simplification opportunities (result in net less code). We want to avoid overdefensive validations that are already asserted ahead of time or result in acceptable errors downstream. We want to avoid overly generalized functions or small one-time-use helpers. We want to avoid tests that are redundant or not valuable enough. There may be none. If so, just say so.
 
 ## Source layout — `src/` (frontend TypeScript)

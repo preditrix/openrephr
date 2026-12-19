@@ -17,7 +17,7 @@ playwright-report/
 .keys/
 *.pem
 .claude/settings.local.json
-CLAUDE.local.md
+*.local.md
 
 # rsrv (Rust backend)
 rsrv/target/

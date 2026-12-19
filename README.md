@@ -84,7 +84,7 @@ repository; its HTTP contract is documented [below](#http-api).
 
 ```
 openrephr/
-  CLAUDE.md            agent/developer rules for the extension
+  AGENTS.md            agent/developer rules for the extension
   README.md            this file
 
   manifest.json  package.json  webpack.config.js  playwright.config.ts  tsconfig.json
@@ -97,7 +97,7 @@ openrephr/
          rephrase/  session, history, selectedtext, injector, toolbarrephraser, MiniWindow, mount
          panel/     store, SidePanel, AccountCard, UsageBar, LangSelect, ProviderSelect, ThemeSwitcher, Spinner
          devtools/  testhooks (dev/test builds only)     testing/  unit-test doubles
-         *.test.ts = Vitest unit tests next to the classes (layout rules: CLAUDE.md → Source layout)
+         *.test.ts = Vitest unit tests next to the classes (layout rules: AGENTS.md → Source layout)
   content.css      mini-window styles (bundled into content.js as a string)
   ext-test-page/   test page with all editable/static targets (served by the test server at /_/dev/test-page/)
   e2e/             Playwright fixtures and specs
@@ -191,7 +191,7 @@ Error codes: `bad_request`, `bad_lang`, `bad_adjust`, `unknown_provider`, `empty
   `[<modeId>|<lang>|<adjust|retry|->] <input text>` (`__FAIL__` in the text → stream error, `__SLOW__` → slow stream for Stop).
 - Dev/test-only hooks (`__airephrTest` in bg, `test-harness.html`, `data-airephr-state` on the mini-window host)
   route around native browser UI; they are stripped from the prod bundle.
-- Exploratory loop via Chrome DevTools MCP — see `CLAUDE.md` → *Testing*.
+- Exploratory loop via Chrome DevTools MCP — see `AGENTS.md` → *Testing*.
 
 ---
 
