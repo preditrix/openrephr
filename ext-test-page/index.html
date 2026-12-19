@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenRephR test page</title>
+  <style>
+    body { max-width: 760px; margin: 24px auto; padding: 0 16px; font: 16px/1.5 system-ui, sans-serif; }
+    h2 { margin: 28px 0 6px; font-size: 14px; color: #555; text-transform: uppercase; letter-spacing: .04em; }
+    input[type=text], textarea { width: 100%; box-sizing: border-box; padding: 6px 8px; font: inherit; }
+    textarea { height: 90px; }
+    [contenteditable] { min-height: 60px; padding: 6px 8px; border: 1px solid #888; }
+    iframe { width: 100%; height: 70px; border: 1px solid #888; }
+    canvas { display: block; border: 1px solid #888; }
+    #controlled-state { font: 13px monospace; color: #070; }
+  </style>
+</head>
+<body>
+  <h1>OpenRephR test page</h1>
+  <p>Served by the test server (rsrv) at <code>/_/dev/test-page/</code> (dev/test only). Every target has a stable id and a known initial text;
+     the E2E specs and the DevTools MCP loop select a range in a target and use the context-menu hook.</p>
+
+  <h2>input</h2>
+  <input id="t-input" type="text" value="Hello world from the input field.">
+
+  <h2>textarea</h2>
+  <textarea id="t-textarea">Hello world from the textarea. Second sentence for selections.</textarea>
+
+  <h2>controlled input (React-style: state is the source of truth)</h2>
+  <input id="t-controlled" type="text" value="Hello world from the controlled input.">
+  <div>state: <span id="controlled-state"></span></div>
+
+  <h2>contenteditable</h2>
+  <div id="t-ce" contenteditable="true">Hello world from the contenteditable div.</div>
+
+  <h2>plain page text</h2>
+  <p id="t-para">Hello world from the plain paragraph. It is regular page text, not an editable field.</p>
+
+  <h2>same-origin iframe with a field</h2>
+  <iframe id="t-iframe" src="frame.html" title="same-origin frame"></iframe>
+
+  <h2>readonly field (replacement impossible → copy-only)</h2>
+  <input id="t-readonly" type="text" value="Hello world from the readonly field." readonly>
+
+  <h2>canvas "editor" stub (text is drawn, nothing selectable → copy-only)</h2>
+  <canvas id="t-canvas" width="560" height="50"></canvas>
+  <p id="t-canvas-proxy" style="margin:4px 0;color:#777;font-size:13px">
+    Hello world from the canvas editor.
+  </p>
+
+  <script>
+    // Controlled input: re-render from state on every input event (like React).
+    (function () {
+      var state = { value: 'Hello world from the controlled input.' };
+      var el = document.getElementById('t-controlled');
+      var out = document.getElementById('controlled-state');
+      function render() { if (el.value !== state.value) el.value = state.value; out.textContent = JSON.stringify(state.value); }
+      el.addEventListener('input', function () { state.value = el.value; render(); });
+      render();
+    })();
+
+    // Canvas stub: draws the text, has no DOM text to select or edit.
+    (function () {
+      var ctx = document.getElementById('t-canvas').getContext('2d');
+      ctx.font = '20px sans-serif';
+      ctx.fillText('Hello world from the canvas editor.', 10, 32);
+    })();
+  </script>
+</body>
+</html>

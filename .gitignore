@@ -1,0 +1,35 @@
+# deps / build output
+node_modules/
+dist/
+dist-e2e/
+dev-dist/
+
+# packaged builds, crash dumps
+/dist.zip
+/dist.crx
+*.stackdump
+
+# test artifacts
+test-results/
+playwright-report/
+
+# secrets — extension private key, local agent settings
+.keys/
+*.pem
+.claude/settings.local.json
+CLAUDE.local.md
+
+# rsrv (Rust backend)
+rsrv/target/
+rsrv/test-local.env
+rsrv/prod.env
+rsrv/airephr-test.db
+rsrv/.makerc
+rsrv/backups/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.iml

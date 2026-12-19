@@ -1,0 +1,117 @@
+{
+  "appName": { "message": "AI Rewriter & Paraphrasing Tool – OpenRephR", "description": "Extension name in the Chrome Web Store and chrome://extensions" },
+  "appDesc": { "message": "Open-source AI rewriter and paraphrasing tool. Select text, choose a tone, and rewrite it in place from the right-click menu" },
+  "actionTitle": { "message": "Rephrase with AI OpenRephR", "description": "Toolbar button tooltip and the root item of the right-click menu" },
+  "brand": { "message": "OpenRephR", "description": "Short product name: side panel header, mini-window" },
+
+  "signIn": { "message": "Sign in" },
+  "signingIn": { "message": "Signing in…" },
+  "signOut": { "message": "Sign out" },
+  "signInTitle": { "message": "Sign in to get a bigger monthly quota" },
+  "signInFailed": { "message": "Sign-in failed, try again" },
+  "signedInAs": {
+    "message": "Signed in as $NAME$",
+    "placeholders": { "name": { "content": "$1", "example": "ann@example.com" } }
+  },
+
+  "usage": { "message": "Monthly usage" },
+  "usageHintAnon": { "message": "Sign in to increase your limits" },
+  "usageUnavailable": { "message": "Usage is unavailable right now" },
+  "usagePct": {
+    "message": "$PCT$% used",
+    "placeholders": { "pct": { "content": "$1", "example": "42" } }
+  },
+
+  "outputLanguage": { "message": "Output language" },
+  "provider": { "message": "Provider", "description": "The AI provider select in the side panel" },
+
+  "appearance": { "message": "Appearance" },
+  "themeLight": { "message": "Light" },
+  "themeDark": { "message": "Dark" },
+  "themeSystem": { "message": "System" },
+
+  "modes": { "message": "Modes" },
+  "modesHint": { "message": "The modes in the right-click menu. Stored in this browser; no sign-in needed." },
+  "badgeDefault": { "message": "Built-in", "description": "Badge of a built-in mode" },
+  "badgeCustomized": { "message": "Customized", "description": "Badge of a built-in mode the user edited" },
+  "badgeCustom": { "message": "Custom", "description": "Badge of a mode the user added" },
+  "addMode": { "message": "Add mode" },
+  "addModeLimit": {
+    "message": "Up to $MAX$ custom modes",
+    "placeholders": { "max": { "content": "$1", "example": "10" } }
+  },
+  "editMode": { "message": "Edit" },
+  "resetMode": { "message": "Reset to default" },
+  "deleteMode": { "message": "Delete" },
+  "moveUp": { "message": "Move up" },
+  "moveDown": { "message": "Move down" },
+  "modeName": { "message": "Name" },
+  "modeInstruction": { "message": "Style description" },
+  "modeInstructionHint": { "message": "How the text should be rewritten, e.g. \"Friendly and short, like a message to a colleague.\"" },
+  "save": { "message": "Save" },
+  "cancel": { "message": "Cancel" },
+  "modeSaveFailed": { "message": "Could not save the change. Try again." },
+  "loading": { "message": "Loading" },
+
+  "openSettingsMenu": { "message": "Open settings…", "description": "Last item of the right-click menu" },
+  "cantRunHere": { "message": "OpenRephR can't run on this page", "description": "Toolbar button tooltip on pages the extension can't reach" },
+
+  "generating": { "message": "Rephrasing…" },
+  "copyOnly": { "message": "Can't replace text so copy the result instead" },
+  "stop": { "message": "Stop" },
+  "copy": { "message": "Copy" },
+  "copyResult": { "message": "Copy result" },
+  "copied": { "message": "Copied" },
+  "language": { "message": "Language" },
+  "languages": { "message": "Languages" },
+  "close": { "message": "Close" },
+  "openSettings": { "message": "Open settings", "description": "Tooltip of the gear button in the mini-window" },
+  "shorter": { "message": "Shorter", "description": "Tooltip of the − button: rephrase shorter" },
+  "longer": { "message": "Longer", "description": "Tooltip of the + button: rephrase longer" },
+  "retry": { "message": "Retry" },
+  "mode": { "message": "Mode" },
+  "undo": { "message": "Undo" },
+  "redo": { "message": "Redo" },
+  "langAuto": { "message": "Same as source", "description": "Output language option: keep the language of the selected text" },
+  "langAutoShort": { "message": "Auto", "description": "Short form of \"Same as source\" for a narrow button" },
+
+  "noSelection": { "message": "The selection is not accessible to the extension (canvas editor, closed shadow DOM or protected frame)." },
+  "plainText": { "message": "This is regular page text. OpenRephR replaces text only inside editable fields (inputs, text areas, editors), so copy the result." },
+  "fieldGone": { "message": "The field is no longer on the page." },
+  "readOnly": { "message": "This field is read-only." },
+  "textChanged": { "message": "The text was changed while the result was generated." },
+  "replaceFailed": { "message": "The page did not accept the new text." },
+  "cantTrack": { "message": "The page changed the text in a way the extension can't follow, so it can't be changed in place." },
+
+  "tooLong": { "message": "Selection is too long (max 5000 chars)" },
+  "quota": { "message": "Monthly limit reached" },
+  "quotaHintAnon": { "message": "Sign in to increase your limits." },
+  "network": { "message": "Can't reach the server. Check your connection." },
+  "unavailable": { "message": "Service temporarily unavailable" },
+  "badMode": { "message": "This mode's style description is empty or too long — fix it in the side panel." },
+  "badRequest": {
+    "message": "Request rejected: $MESSAGE$",
+    "placeholders": { "message": { "content": "$1", "example": "invalid language" } }
+  },
+
+  "modeCorporateName": { "message": "Corporate" },
+  "modeCorporateInstruction": {
+    "message": "Rewrite the text in a polished, professional corporate tone: clear, concise, polite, confident; avoid slang and emotional wording; suitable for business email or Slack with colleagues and clients.",
+    "description": "Built-in mode prompt sent to the AI model (≤ 300 characters)"
+  },
+  "modeConversationalName": { "message": "Conversational" },
+  "modeConversationalInstruction": {
+    "message": "Rewrite the text in a natural, friendly conversational tone, as a fluent native speaker would say it in a relaxed chat; keep it simple and smooth.",
+    "description": "Built-in mode prompt sent to the AI model (≤ 300 characters)"
+  },
+  "modeCasualName": { "message": "Casual" },
+  "modeCasualInstruction": {
+    "message": "Rewrite the text in plain everyday language, as people talk at home or with friends; short simple sentences, no formal phrasing.",
+    "description": "Built-in mode prompt sent to the AI model (≤ 300 characters)"
+  },
+  "modeSlangName": { "message": "Youth slang" },
+  "modeSlangInstruction": {
+    "message": "Rewrite the text using modern youth slang and informal expressions typical for young people in the target language; keep it playful but understandable and not offensive.",
+    "description": "Built-in mode prompt sent to the AI model (≤ 300 characters)"
+  }
+}

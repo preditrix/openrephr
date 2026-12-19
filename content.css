@@ -1,0 +1,313 @@
+/* Mini-window styles. Bundled into content.js as a string and applied to the shadow root via
+   adoptedStyleSheets — never loaded from the page. */
+:host {
+  all: initial;
+}
+
+.mw {
+  --bg: #ffffff;
+  --text: #0a0c11;
+  --text-2: #5b616d;
+  --border: #dddfe4;
+  --accent: #fccc00;
+  --accent-text: #0a0c11;
+  --track: #ebecf0;
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 460px;
+  min-width: 300px;
+  max-width: calc(100vw - 16px);
+  min-height: 110px;
+  max-height: calc(100vh - 16px);
+  /* The user can drag the bottom-right corner (native CSS resize); the browser then writes an inline
+     width/height. `overflow` must not be `visible` for the handle to exist. */
+  resize: both;
+  overflow: auto;
+  padding: 10px 12px;
+  font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.mw.dark {
+  color-scheme: dark; /* dark resize handle and scrollbars */
+  --bg: #1a1c23;
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.72);
+  --border: #343845;
+  --track: #2a2d37;
+}
+
+.mw *,
+.mw *::before,
+.mw *::after {
+  box-sizing: border-box;
+}
+
+.mw-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Smaller than the title's line height (14px × 1.45), so the header is no taller than its text. */
+.mw-logo {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.mw-title {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.mw[data-phase='error'] .mw-title {
+  color: #c62828;
+}
+
+.mw.dark[data-phase='error'] .mw-title {
+  color: #ff8a80;
+}
+
+.mw-head-actions {
+  flex: none;
+  display: flex;
+  gap: 2px;
+}
+
+.mw-x {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  font: 20px/22px system-ui, sans-serif;
+  color: var(--text-2);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mw-x:hover {
+  background: var(--track);
+}
+
+.mw-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.mw > * {
+  flex: none;
+}
+
+/* The result fills the window when it is resized taller, and scrolls when it is resized smaller.
+   Until the first resize the window sizes itself to the text, capped at 160px; `resize` sets an
+   inline `height` (place() only writes top/left), which is what the attribute selector below sees. */
+.mw-text {
+  flex: 1 1 auto;
+  min-height: 36px;
+  max-height: 160px;
+  margin-top: 8px;
+  padding: 8px;
+  overflow-y: auto;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--track);
+  border-radius: 8px;
+}
+
+.mw[style*='height'] .mw-text {
+  max-height: none;
+}
+
+.mw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.mw-actions:empty {
+  display: none;
+}
+
+.mw-btn {
+  height: 28px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.mw-btn:hover:enabled {
+  background: var(--track);
+}
+
+.mw-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.mw-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  padding: 0;
+}
+
+.mw-btn-inline {
+  width: 22px;
+  height: 20px;
+  margin-left: 2px;
+  vertical-align: middle; /* sits at the end of the note's last line */
+  border-radius: 6px;
+}
+
+.mw-btn-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 150px;
+}
+
+.mw-mode-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mw-btn-primary {
+  font-weight: 500;
+  color: var(--accent-text);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.mw-btn-primary:hover {
+  background: var(--accent);
+  filter: brightness(0.95);
+}
+
+.mw-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: mw-spin 0.7s linear infinite;
+}
+
+@keyframes mw-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mw-menu {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+  padding: 4px;
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.mw-menu-item {
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mw-menu-item:hover {
+  background: var(--track);
+}
+
+.mw-menu-item[aria-checked='true'] {
+  font-weight: 600;
+}
+
+.mw-menu-item[aria-checked='true']::before {
+  content: '✓ ';
+}
+
+/* Compact window of an in-place rephrase (no text area: the result goes straight into the page).
+   One row: the header's children join the window's own flex row (`display: contents`) in the order
+   logo · status · actions · gear/close; a note or an open menu takes a row of its own below. */
+.mw.inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  min-width: 0;
+  min-height: 0;
+  max-width: min(460px, calc(100vw - 16px));
+  padding: 5px 8px;
+  resize: none;
+  overflow: visible;
+}
+
+.mw.inline .mw-head {
+  display: contents;
+}
+
+.mw.inline .mw-logo {
+  margin: 0;
+}
+
+.mw.inline .mw-title {
+  flex: 0 1 auto;
+  order: 1;
+}
+
+.mw.inline .mw-title:empty {
+  display: none;
+}
+
+.mw.inline .mw-actions {
+  order: 2;
+  flex-wrap: nowrap;
+  margin: 0;
+}
+
+.mw.inline .mw-head-actions {
+  order: 3;
+}
+
+.mw.inline .mw-note,
+.mw.inline .mw-menu {
+  order: 4;
+  flex: 1 0 100%;
+  margin: 0;
+}
