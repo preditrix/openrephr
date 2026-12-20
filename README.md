@@ -4,7 +4,7 @@
 (Corporate, Conversational, Casual, Youth slang or your own) — the selection is replaced with the rephrased
 text in one click, and a small mini-window lets you make it shorter/longer, retry, switch mode, undo or copy.
 
-Available as a [Chrome extension for AI rephrasing](https://chromewebstore.google.com/detail/openrephr-%E2%80%94-ai-rephraser/ohnbkmjjakfjcoahnnhbinknfcbkfaja) in the Chrome Web Store - so also works in Edge, Brave, Opera, Vivaldi, Arc, Yandex and other Chromium-based browsers.
+Available as a [Chrome extension for AI rephrasing](https://chromewebstore.google.com/detail/ai-rewriter-paraphrasing/ohnbkmjjakfjcoahnnhbinknfcbkfaja) in the Chrome Web Store - so also works in Edge, Brave, Opera, Vivaldi, Arc, Yandex and other Chromium-based browsers.
 
 > **OpenRephR** = *Open Rephraser* (formerly *airephr*). Internal identifiers — repo/folder, `data-airephr-*`,
 > `__airephrTest`, log prefix, package and menu-item ids, server DB/container names — keep the old `airephr` name.
